@@ -31,7 +31,12 @@ class FraudFlowTest extends PostgresIntegrationTest {
     }
 
     private List<String> rulesFor(UUID txn) {
-        relay.drainOnce(1000);
+        // The scheduled relay may have claimed the event first, so wait until nothing is left to publish.
+        long deadline = System.currentTimeMillis() + 10_000;
+        do {
+            relay.drainOnce(1000);
+        } while (data.count("SELECT count(*) FROM outbox_events WHERE published_at IS NULL AND dead_at IS NULL") > 0
+                && System.currentTimeMillis() < deadline);
         return jdbc.sql("SELECT rule_code FROM fraud_flags WHERE transaction_id = :t ORDER BY rule_code").param("t", txn).query(String.class).list();
     }
 

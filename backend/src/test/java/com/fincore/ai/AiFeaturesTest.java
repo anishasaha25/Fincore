@@ -109,6 +109,7 @@ class AiFeaturesTest extends PostgresIntegrationTest {
                 SELECT t.id, 'Other', 'RULE' FROM transactions t
                 WHERE t.id <> :d AND NOT EXISTS (SELECT 1 FROM txn_categories c WHERE c.transaction_id = t.id)
                   AND t.source_account_id <> :s
+                ON CONFLICT (transaction_id) DO NOTHING
                 """).param("d", dinner).param("s", savings).update();
 
         categorizer.rulePass(1000);
@@ -169,7 +170,8 @@ class AiFeaturesTest extends PostgresIntegrationTest {
 
         // The stored context is the signed-in customer's only.
         String context = llm.calls.getFirst().get(1).content();
-        assertThat(context).contains("\"accounts\"").contains(Long.toString(savings)).doesNotContain(Long.toString(strangers));
+        assertThat(context).contains("\"accounts\"").contains("\"id\":" + savings + ",")
+                .doesNotContain("\"id\":" + strangers + ",").doesNotContain("\"accountId\":" + strangers + ",");
         assertThat(data.count("SELECT count(*) FROM ai_context WHERE customer_id = ?", anisha.id())).isEqualTo(1);
     }
 

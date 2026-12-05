@@ -36,6 +36,8 @@ class ReconIntegrationTest extends PostgresIntegrationTest {
                   FROM g RETURNING id, amount, created_at)
                 INSERT INTO ledger_entries (transaction_id, account_id, direction, amount, balance_after, created_at)
                 SELECT id, :acct, 'CREDIT', amount, 0, created_at FROM t
+                UNION ALL
+                SELECT id, :cash, 'DEBIT', amount, 0, created_at FROM t
                 """).param("admin", admin.id()).param("cash", cash).param("acct", acct).update();
 
         StringBuilder csv = new StringBuilder("date,amount,reference\n");
