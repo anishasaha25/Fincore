@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: fincore
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${FINCORE_DB_URL:jdbc:postgresql://localhost:5432/fincore}
+    username: ${FINCORE_DB_USER:fincore}
+    password: ${FINCORE_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${FINCORE_DB_POOL:20}
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: 6379
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+  forward-headers-strategy: framework
+
+fincore:
+  security:
+    jwt-secret: ${FINCORE_JWT_SECRET}
+    issuer: fincore
+    access-ttl: 15m
+    refresh-ttl: 7d
+    max-failed-logins: 5
+    lockout: 15m
+    cors-origins: ${FINCORE_CORS_ORIGINS:http://localhost:5173}
+  banking:
+    default-daily-limit: 200000.00
+    default-per-txn-limit: 100000.00
+    business-zone: Asia/Kolkata
+  events:
+    # inprocess: outbox relay hands events to handlers in this JVM (no broker needed)
+    # kafka:     outbox relay publishes to Kafka; a @KafkaListener consumes them
+    mode: ${FINCORE_EVENTS_MODE:inprocess}
+    relay-interval-ms: 500
+    max-attempts: 5
+  fraud:
+    # memory | redis
+    velocity-store: ${FINCORE_VELOCITY_STORE:memory}
+  market:
+    feed-enabled: true
+    feed-interval-ms: 4000
+  ai:
+    # Optional. With no API key every AI feature switches off and FinCore runs as before.
+    # Any OpenAI-compatible chat API works; the defaults use Groq's free tier.
+    provider-name: ${FINCORE_AI_PROVIDER:Groq}
+    base-url: ${FINCORE_AI_BASE_URL:https://api.groq.com/openai/v1}
+    api-key: ${GROQ_API_KEY:}
+    chat-model: ${FINCORE_AI_CHAT_MODEL:openai/gpt-oss-120b}
+    fast-model: ${FINCORE_AI_FAST_MODEL:openai/gpt-oss-20b}
+    reasoning-effort: ${FINCORE_AI_REASONING_EFFORT:low}
+    timeout: 30s
+    daily-requests-per-user: ${FINCORE_AI_DAILY_PER_USER:25}
+    daily-requests-total: ${FINCORE_AI_DAILY_TOTAL:800}
+    categorize-batch-size: 40
+    categorize-interval-ms: 20000
+  bootstrap:
+    admin-email: ${FINCORE_ADMIN_EMAIL:}
+    admin-password: ${FINCORE_ADMIN_PASSWORD:}
+    auditor-email: ${FINCORE_AUDITOR_EMAIL:}
+    auditor-password: ${FINCORE_AUDITOR_PASSWORD:}
+
+management:
+  health:
+    redis:
+      enabled: ${FINCORE_REDIS_HEALTH:false}
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

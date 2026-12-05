@@ -1,0 +1,10 @@
+# Full stack (docker compose): Kafka transport and Redis velocity windows.
+fincore:
+  events:
+    mode: kafka
+  fraud:
+    velocity-store: redis
+management:
+  health:
+    redis:
+      enabled: true

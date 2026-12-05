@@ -1,0 +1,12 @@
+# One-command local run: embedded PostgreSQL (persisted in backend/.local-pg), in-process
+# events, in-memory velocity windows and a seeded demo dataset. Started by ./run-local.sh.
+fincore:
+  local:
+    pg-port: 54329
+    data-dir: .local-pg
+  events:
+    mode: inprocess
+  fraud:
+    velocity-store: memory
+  security:
+    cors-origins: http://localhost:5173

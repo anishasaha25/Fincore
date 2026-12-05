@@ -1,0 +1,11 @@
+.env
+node_modules/
+dist/
+target/
+.DS_Store
+*.log
+.idea/
+.vscode/
+.local-pg/
+backend/.local-pg/
+*.tsbuildinfo

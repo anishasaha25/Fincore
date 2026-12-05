@@ -1,0 +1,14 @@
+<configuration>
+  <!-- %maskedMsg masks e-mails and long digit runs so PII never reaches log storage. -->
+  <conversionRule conversionWord="maskedMsg" converterClass="com.fincore.common.PiiMaskingConverter"/>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{ISO8601} %-5level [%X{cid:--}] %logger{36} - %maskedMsg%n%ex</pattern>
+    </encoder>
+  </appender>
+  <logger name="com.zaxxer.hikari" level="WARN"/>
+  <logger name="org.flywaydb" level="INFO"/>
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

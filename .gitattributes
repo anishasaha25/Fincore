@@ -1,0 +1,5 @@
+# Keep shell scripts runnable when the project is cloned on Windows.
+*.sh        text eol=lf
+backend/mvnw text eol=lf
+*.jpg       binary
+*.png       binary
