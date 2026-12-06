@@ -85,59 +85,59 @@ public class DemoSeeder implements ApplicationRunner {
 
     private void seed() {
         String hash = encoder.encode(DEMO_PASSWORD);
-        Actor admin = person("admin@fincore.local", "Anisha Saha", "ADMIN", hash);
+        Actor admin = person("admin@fincore.local", "Manasi Saha", "ADMIN", hash);
         person("auditor@fincore.local", "Sattwik Sarkar", "AUDITOR", hash);
         Actor anisha = person("anisha@fincore.local", "Anisha Saha", "CUSTOMER", hash);
-        Actor anisha2 = person("anisha2@fincore.local", "Anisha Saha", "CUSTOMER", hash);
-        Actor anisha3 = person("anisha3@fincore.local", "Anisha Saha", "CUSTOMER", hash);
+        Actor biswanath = person("biswanath@fincore.local", "Biswanath Saha", "CUSTOMER", hash);
+        Actor priya = person("priya@fincore.local", "Priya Nair", "CUSTOMER", hash);
 
         long anishaSav = open(anisha, "SAVINGS"), anishaCur = open(anisha, "CURRENT");
-        long anisha2Sav = open(anisha2, "SAVINGS"), anisha3Sav = open(anisha3, "SAVINGS");
+        long biswanathSav = open(biswanath, "SAVINGS"), priyaSav = open(priya, "SAVINGS");
         accounts.upsertLimits(anishaSav, new AccountRepository.Limits(new BigDecimal("500000.00"), new BigDecimal("300000.00")));
 
         deposit(admin, anishaSav, "500000.00", "Opening deposit", 120);
         deposit(admin, anishaCur, "150000.00", "Opening deposit", 120);
-        deposit(admin, anisha2Sav, "250000.00", "Opening deposit", 120);
-        deposit(admin, anisha3Sav, "80000.00", "Opening deposit", 120);
-        beneficiary(anisha, anisha2Sav, "Anisha · rent", 118);
-        beneficiary(anisha2, anishaSav, "Anisha", 118);
-        beneficiary(anisha3, anishaSav, "Anisha Saha", 100);
+        deposit(admin, biswanathSav, "250000.00", "Opening deposit", 120);
+        deposit(admin, priyaSav, "80000.00", "Opening deposit", 120);
+        beneficiary(anisha, biswanathSav, "Biswanath · rent", 118);
+        beneficiary(biswanath, anishaSav, "Anisha", 118);
+        beneficiary(priya, anishaSav, "Anisha Saha", 100);
 
         trade(anisha, anishaSav, "INFY", "BUY", 40, 115);
         trade(anisha, anishaSav, "TCS", "BUY", 10, 112);
-        trade(anisha2, anisha2Sav, "SBIN", "BUY", 30, 110);
+        trade(biswanath, biswanathSav, "SBIN", "BUY", 30, 110);
         trade(anisha, anishaSav, "HDFCBANK", "BUY", 25, 100);
         transfer(anisha, anishaSav, anishaCur, "25000.00", "Monthly budget", 100);
         deposit(admin, anishaSav, "186450.00", "Salary · Northwind Labs", 92);
-        transfer(anisha, anishaSav, anisha2Sav, "42000.00", "Rent September", 90);
+        transfer(anisha, anishaSav, biswanathSav, "42000.00", "Rent September", 90);
         trade(anisha, anishaSav, "ITC", "BUY", 60, 85);
-        transfer(anisha2, anisha2Sav, anishaSav, "12500.00", "Trip share", 75);
+        transfer(biswanath, biswanathSav, anishaSav, "12500.00", "Trip share", 75);
         trade(anisha, anishaSav, "LT", "BUY", 5, 70);
         deposit(admin, anishaSav, "186450.00", "Salary · Northwind Labs", 62);
-        transfer(anisha, anishaSav, anisha2Sav, "42000.00", "Rent October", 60);
+        transfer(anisha, anishaSav, biswanathSav, "42000.00", "Rent October", 60);
         trade(anisha, anishaSav, "INFY", "SELL", 10, 55);
-        trade(anisha2, anisha2Sav, "SUNPHARMA", "BUY", 12, 50);
+        trade(biswanath, biswanathSav, "SUNPHARMA", "BUY", 12, 50);
         transfer(anisha, anishaSav, anishaCur, "25000.00", "Monthly budget", 50);
-        transfer(anisha2, anisha2Sav, anishaSav, "12500.00", "Concert tickets", 45);
+        transfer(biswanath, biswanathSav, anishaSav, "12500.00", "Concert tickets", 45);
         trade(anisha, anishaSav, "ICICIBANK", "BUY", 20, 40);
         deposit(admin, anishaSav, "186450.00", "Salary · Northwind Labs", 32);
-        transfer(anisha, anishaSav, anisha2Sav, "42000.00", "Rent November", 30);
+        transfer(anisha, anishaSav, biswanathSav, "42000.00", "Rent November", 30);
         trade(anisha, anishaSav, "RELIANCE", "BUY", 8, 25);
         transfer(anisha, anishaSav, anishaCur, "25000.00", "Monthly budget", 20);
-        UUID disputed = transfer(anisha2, anisha2Sav, anishaSav, "12500.00", "Laptop deposit", 15);
+        UUID disputed = transfer(biswanath, biswanathSav, anishaSav, "12500.00", "Laptop deposit", 15);
         trade(anisha, anishaSav, "ITC", "SELL", 20, 12);
         trade(anisha, anishaSav, "BHARTIARTL", "BUY", 15, 6);
         deposit(admin, anishaSav, "186450.00", "Salary · Northwind Labs", 2);
 
         // Today: activity the fraud engine should catch, through the normal event path.
-        transfer(anisha3, anisha3Sav, anishaSav, "95000.00", "Car payment", 0);             // fails: insufficient funds
-        beneficiary(anisha, anisha3Sav, "Anisha Saha", 0);
-        transfer(anisha, anishaSav, anisha3Sav, "60000.00", "Furniture", 0);                // new beneficiary + large amount
+        transfer(priya, priyaSav, anishaSav, "95000.00", "Car payment", 0);             // fails: insufficient funds
+        beneficiary(anisha, priyaSav, "Priya Nair", 0);
+        transfer(anisha, anishaSav, priyaSav, "60000.00", "Furniture", 0);                // new beneficiary + large amount
         transfer(anisha, anishaSav, anishaCur, "225000.00", "Move to current", 0);         // above amount threshold
-        for (int i = 0; i < 7; i++) transfer(anisha3, anisha3Sav, anishaSav, "450.00", "Split " + (i + 1), 0); // velocity burst
+        for (int i = 0; i < 7; i++) transfer(priya, priyaSav, anishaSav, "450.00", "Split " + (i + 1), 0); // velocity burst
 
         jdbc.sql("INSERT INTO refund_requests (transaction_id, requested_by, reason) VALUES (:t, :c, :r)")
-                .param("t", disputed).param("c", anisha2.id()).param("r", "Laptop order was cancelled by the seller").update();
+                .param("t", disputed).param("c", biswanath.id()).param("r", "Laptop order was cancelled by the seller").update();
 
         applyBackdating();
         log.info("seeded demo data: 5 people, 4 accounts, {} dated operations", backdate.size());
@@ -149,8 +149,8 @@ public class DemoSeeder implements ApplicationRunner {
 
                 ┌─ FinCore local demo logins (password for all: {}) ─────────────
                 │  Customer  anisha@fincore.local     (Anisha Saha: banking, transfers, investments)
-                │  Customer  anisha2@fincore.local  (Anisha Saha: has a pending refund request)
-                │  Admin     admin@fincore.local      (Anisha Saha: operations, fraud review, reconciliation)
+                │  Customer  biswanath@fincore.local  (Biswanath Saha: has a pending refund request)
+                │  Admin     admin@fincore.local      (Manasi Saha: operations, fraud review, reconciliation)
                 │  Auditor   auditor@fincore.local    (Sattwik Sarkar: read-only console and audit log)
                 └────────────────────────────────────────────────────────────────
                 %n""".replace("{}", "%s"), DEMO_PASSWORD);

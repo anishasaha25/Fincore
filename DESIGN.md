@@ -78,8 +78,8 @@ Escape, a backdrop click or ×. A decision dialog follows one anatomy:
 
 Focus starts on the action for money dialogs and on Cancel for destructive ones. Options such as
 "Reverse the payment" are full-width checkable rows. The sign-in dialog adds `media`: a strip of
-the hero photo with the title set on it, then the seeded profiles: Anisha Saha for the customer and admin accounts, and
-Sattwik Sarkar for the auditor account.
+the hero photo with the title set on it, then the seeded people, one per role: Anisha Saha and
+Biswanath Saha (customers), Manasi Saha (admin) and Sattwik Sarkar (auditor).
 
 ## Front door
 

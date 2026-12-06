@@ -114,8 +114,8 @@ The first start creates demo people and four months of demo data. On the login p
 | Role | Email |
 |---|---|
 | Customer (Anisha Saha) | `anisha@fincore.local` |
-| Customer (Anisha Saha) | `anisha2@fincore.local` |
-| Admin (Anisha Saha) | `admin@fincore.local` |
+| Customer (Biswanath Saha) | `biswanath@fincore.local` |
+| Admin (Manasi Saha) | `admin@fincore.local` |
 | Auditor (Sattwik Sarkar) | `auditor@fincore.local` |
 
 These accounts exist only in the local demo database.
