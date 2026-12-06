@@ -84,7 +84,7 @@ On macOS you can skip the Java lines: the script finds Homebrew's `openjdk@25` b
 ### Step 3. Download the project
 
 ```bash
-git clone https://github.com/Sattwik999/Fincore.git
+git clone https://github.com/anishasaha25/Fincore.git
 cd Fincore
 ```
 
@@ -114,8 +114,8 @@ The first start creates demo people and four months of demo data. On the login p
 | Role | Email |
 |---|---|
 | Customer (Anisha Saha) | `anisha@fincore.local` |
-| Customer (Biswanath Saha) | `biswanath@fincore.local` |
-| Admin (Manasi Saha) | `admin@fincore.local` |
+| Customer (Anisha Saha) | `anisha2@fincore.local` |
+| Admin (Anisha Saha) | `admin@fincore.local` |
 | Auditor (Sattwik Sarkar) | `auditor@fincore.local` |
 
 These accounts exist only in the local demo database.
@@ -145,7 +145,7 @@ Works on any computer with [Docker Desktop](https://www.docker.com/products/dock
 (or Docker Engine with the Compose plugin). Java and Node are not needed.
 
 ```bash
-git clone https://github.com/Sattwik999/Fincore.git
+git clone https://github.com/anishasaha25/Fincore.git
 cd Fincore
 cp .env.example .env
 ```

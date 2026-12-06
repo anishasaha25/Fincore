@@ -151,12 +151,12 @@ class AiFeaturesTest extends PostgresIntegrationTest {
         long savings = data.fundedAccount(anisha, "2000.00");
         long theirs = data.account(friend);
         long strangers = data.account(stranger);
-        beneficiary(anisha, theirs, "Biswanath · rent");
+        beneficiary(anisha, theirs, "Anisha · rent");
 
         llm.script.add(m -> draftJson(savings, theirs, "500.00"));
-        AssistantService.Reply ok = assistant.ask(anisha, List.of(new AssistantService.Turn("user", "Send 500 to Biswanath for dinner")));
+        AssistantService.Reply ok = assistant.ask(anisha, List.of(new AssistantService.Turn("user", "Send 500 to Anisha for dinner")));
         assertThat(ok.draft()).isNotNull();
-        assertThat(ok.draft().toLabel()).startsWith("Biswanath · rent");
+        assertThat(ok.draft().toLabel()).startsWith("Anisha · rent");
         assertThat(ok.draft().amount()).isEqualByComparingTo("500.00");
         assertThat(data.balance(savings)).as("a draft moves nothing").isEqualByComparingTo("2000.00");
 

@@ -8,8 +8,8 @@ import { Avatar, ErrorNote, Modal, useToast } from '../components/ui';
 /** The seeded people (backend DemoSeeder), one per role. */
 const PEOPLE = [
   { group: 'Bank as a customer', email: 'anisha@fincore.local', name: 'Anisha Saha', role: '', what: 'Accounts, transfers and a traded portfolio' },
-  { group: 'Bank as a customer', email: 'biswanath@fincore.local', name: 'Biswanath Saha', role: '', what: 'A refund request waiting for review' },
-  { group: 'Run the bank', email: 'admin@fincore.local', name: 'Manasi Saha', role: 'Admin', what: 'Clears fraud flags, approves refunds' },
+  { group: 'Bank as a customer', email: 'anisha2@fincore.local', name: 'Anisha Saha', role: '', what: 'A refund request waiting for review' },
+  { group: 'Run the bank', email: 'admin@fincore.local', name: 'Anisha Saha', role: 'Admin', what: 'Clears fraud flags, approves refunds' },
   { group: 'Run the bank', email: 'auditor@fincore.local', name: 'Sattwik Sarkar', role: 'Auditor', what: 'Sees everything, changes nothing' },
 ];
 const DEMO_PASSWORD = 'FinCore-Demo-2026';

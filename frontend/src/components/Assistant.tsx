@@ -32,7 +32,7 @@ const STARTERS = [
   'How much did I spend in the last 30 days, and on what?',
   'How is my portfolio doing today?',
   'What are my account balances?',
-  'Send ₹500 to Biswanath for dinner',
+  'Send ₹500 to Anisha for dinner',
 ];
 
 /** Quick-action chips under the composer: they start a question, the person finishes it. */

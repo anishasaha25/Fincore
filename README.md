@@ -12,7 +12,7 @@ fraud screening and bank-statement reconciliation.
 Docker, with troubleshooting. The short version:
 
 ```bash
-git clone https://github.com/Sattwik999/Fincore.git && cd Fincore
+git clone https://github.com/anishasaha25/Fincore.git && cd Fincore
 ```
 
 ### On a laptop, no Docker needed
@@ -26,8 +26,8 @@ demo data. Sign in with one click on the login page:
 | Profile | Email | Try this |
 |---|---|---|
 | Customer (Anisha Saha) | `anisha@fincore.local` | Send money, retry the same request, buy and sell shares, open an account |
-| Customer (Biswanath Saha) | `biswanath@fincore.local` | Has a refund request waiting for an admin |
-| Admin (Manasi Saha) | `admin@fincore.local` | Review fraud flags, approve the refund, reconcile a statement, suspend a customer |
+| Customer (Anisha Saha) | `anisha2@fincore.local` | Has a refund request waiting for an admin |
+| Admin (Anisha Saha) | `admin@fincore.local` | Review fraud flags, approve the refund, reconcile a statement, suspend a customer |
 | Auditor (Sattwik Sarkar) | `auditor@fincore.local` | Same console, read only, plus the audit log |
 
 The password for all of them is `FinCore-Demo-2026` (local database only). Run `./run-local.sh reset`

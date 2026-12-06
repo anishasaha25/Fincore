@@ -75,7 +75,7 @@ export function Beneficiaries() {
             <label className="field"><span>Name to show</span><input className="input" maxLength={60} value={f.nickname} onChange={(e) => setF({ ...f, nickname: e.target.value })} /></label>
             <ErrorNote error={error} />
             <button className="btn primary" disabled={!valid || busy}><UserPlus aria-hidden="true" /> {busy ? 'Adding…' : 'Add beneficiary'}</button>
-            <p className="faint" style={{ fontSize: 12 }}>Demo accounts: Biswanath FC4000000003, Priya FC4000000004.</p>
+            <p className="faint" style={{ fontSize: 12 }}>Demo accounts: Anisha FC4000000003, Anisha FC4000000004.</p>
           </form>
         </aside>
       </div>
